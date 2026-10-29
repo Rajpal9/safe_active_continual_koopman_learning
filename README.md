@@ -17,13 +17,13 @@
 <table>
   <tr>
     <td align="center" width="25%">
-      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/3R_3D_track_2d_anim_xy_adobe_constrained_active_lyap.mp4" width="100%" controls loop muted playsinline></video>
+      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/3R_3D_track_2d_anim_xy_adobe_constrained_active_lyap.mp4" width="100%" controls muted loop playsinline></video>
     </td>
     <td align="center" width="25%">
-      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/3R_3D_track_2d_anim_xy_adobe_constrained_active_lyap%20(1).mp4" width="100%" controls loop muted playsinline></video>
+      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/3R_3D_track_2d_anim_xy_adobe_constrained_active_lyap%20(1).mp4" width="100%" controls muted loop playsinline></video>
     </td>
     <td align="center" width="25%">
-      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/planar_quad_custom_animation_constrained_active_lyap_with_obs_mass_2.6_inertia_1.2_wind_5.0_45deg.mp4" width="100%" controls loop muted playsinline></video>
+      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/planar_quad_custom_animation_constrained_active_lyap_with_obs_mass_2.6_inertia_1.2_wind_5.0_45deg.mp4" width="100%" controls muted loop playsinline></video>
     </td>
     <td align="center" width="25%">
       <img src="assets/two_quad_animation_unc.gif" width="100%" alt="Two-quadrotor animation"/>
@@ -44,7 +44,38 @@
 ```
 
 ## 📃 Abstract
-In this work, we propose SACK, a unified framework for continual adaptive Koopman learning that enables safe and efficient online refinement of learned models during task execution. A Koopman model is first learned offline and subsequently refined online through a contractive adaptation law, which provides theoretical convergence guarantees under distributional shifts and model uncertainty. To improve data efficiency and accelerate model refinement, the adaptation mechanism is integrated with an active learning strategy that drives the system to collect informative data while accomplishing task objectives. The resulting control problem is formulated as a nonconvex optimization problem incorporating both active learning objectives and safety constraints. We further derive theoretical bounds on model approximation error and show how these bounds can be incorporated within a robust Model Predictive Control (MPC) framework to provide formal safety guarantees. To reduce conservatism in practice, we also introduce a conformal prediction-based tightening mechanism that calibrates safety margins online from observed residuals. Extensive simulation and experimental studies demonstrate efficacy of the proposed scheme
+Koopman operator theory provides a powerful framework for representing nonlinear dynamics through a linear operator acting on lifted observables, enabling the use of linear control techniques for nonlinear systems. However, Koopman models are typically learned from data and often degrade in performance under model uncertainty and distributional shifts between training and deployment. Although several works have explored online adaptation to address this issue, many rely on neural network-based updates that introduce significant computational overhead and lack formal safety guarantees, limiting their suitability for real-time and safety-critical robotic applications. In this work, we propose SACK, a unified framework for continual adaptive Koopman learning that enables safe and efficient online refinement of learned models during task execution. A Koopman model is first learned offline and subsequently refined online through a contractive adaptation law, which provides theoretical convergence guarantees under distributional shifts and model uncertainty. To improve data efficiency and accelerate model refinement, the adaptation mechanism is integrated with an active learning strategy that drives the system to collect informative data while accomplishing task objectives. The resulting control problem is formulated as a nonconvex optimization problem incorporating both active learning objectives and safety constraints. We further derive theoretical bounds on model approximation error and show how these bounds can be incorporated within a robust Model Predictive Control (MPC) framework to provide formal safety guarantees. To reduce conservatism in practice, we also introduce a conformal prediction-based tightening mechanism that calibrates safety margins online from observed residuals. Extensive simulation and experimental studies demonstrate efficacy of the proposed scheme.
+
+<!-- TABLE OF CONTENTS -->
+<details open="open" style='padding: 10px; border-radius:5px 30px 30px 5px; border-style: solid; border-width: 1px;'>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li><a href="#motivation">Motivation</a></li>
+    <li><a href="#key-contributions">Key contributions</a></li>
+    <li><a href="#installation">Installation</a></li>
+    <li><a href="#repository-structure">Repository structure</a></li>
+    <li><a href="#citation">Citation</a></li>
+  </ol>
+</details>
+
+## Motivation
+
+Robots deployed outside their training distribution must continually refine their dynamics models as operating conditions change. However, effective adaptation requires **informative closed-loop data**, while obtaining such data often requires exploratory actions that can be unsafe when the model is still inaccurate.
+
+**SACK (Safe Active Continual Koopman Learning)** addresses this learning-safety tension by coupling three components within a single closed-loop framework: online Koopman adaptation, active information acquisition, and safety-aware control. The controller actively seeks trajectories that improve model identifiability, while accounting for the evolving model uncertainty to maintain safety during adaptation.
+
+## Key contributions
+
+- **Contractive continual Koopman learning:** A closed-form recursive update for the Koopman operator with exponential convergence under persistent excitation and bounded-error guarantees for time-varying dynamics.
+
+- **Information-driven adaptation:** A D-optimal active-learning objective explicitly connected to the regressor Gramian governing adaptation convergence, allowing the controller to seek data that accelerate model refinement.
+
+- **Safety during learning:** Model-error bounds are propagated into tightened CBF-MPC constraints for deterministic safety, with conformal residual calibration providing a less conservative data-driven alternative.
+
+- **Extensive robotic validation:** Evaluation across 3R and 7-DoF manipulators, single and multi-agent quadrotors, and TurtleBot3 hardware under large parametric shifts, external disturbances, sim-to-real mismatch, and unmodeled hardware effects.
+
+
+
 
 ## Repository Structure
 
