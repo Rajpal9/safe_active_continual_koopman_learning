@@ -1,0 +1,2 @@
+dt,t_eval,t_solve,num_trajs,net_struc,shape,mass_change_per,state_dist_type,state_dist_mag,input_dist_type,input_dist_mag,joint_pos_error_rmse,joint_vel_error_rmse,state_error_rmse,cart_pos_error_rmse
+0.01,30.0,4.296987771987915,100,"[30, 2, 17]",adobe,90.00000000000003,none,0,none,0,0.5520947955047022,0.03051274166067445,0.5529373297463556,0.5674551955523764
