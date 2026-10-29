@@ -18,21 +18,21 @@
   <tr>
     <td align="center" width="50%">
       <img src="./assets/manip_corridor.gif" width="100%" alt="Manipulator moving through a safe corridor with 60% change in mass of all links"/>
-      <p><strong>Manipulator with safe corridor:</strong> 60% change in mass of all links.</p>
+      <p align="left"><strong>Manipulator with safe corridor:</strong> 60% change in mass of all links.</p>
     </td>
     <td align="center" width="50%">
       <img src="./assets/manip_no_corridor.gif" width="100%" alt="Manipulator trajectory without a corridor with 60% change in mass of all links"/>
-      <p><strong>Manipulator without corridor:</strong> 60% change in mass of all links.</p>
+      <p align="left"><strong>Manipulator without corridor:</strong> 60% change in mass of all links.</p>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="./assets/single_quad.gif" width="100%" alt="Planar quadrotor moving through an obstacle field with 30% change in mass and 5 m/s of wind"/>
-      <p><strong>Single planar quadrotor:</strong> Obstacle field, 30% mass change, and 5 m/s wind.</p>
+      <p align="left"><strong>Single planar quadrotor:</strong> Obstacle field, 30% mass change, and 5 m/s wind.</p>
     </td>
     <td align="center" width="50%">
       <img src="./assets/two_quad_animation_unc.gif" width="100%" alt="Two planar quadrotors moving through an obstacle field with 20% change in mass and 3 m/s of wind"/>
-      <p><strong>Two planar quadrotors:</strong> Obstacle field, 20% mass change, and 3 m/s wind.</p>
+      <p align="left"><strong>Two planar quadrotors:</strong> Obstacle field, 20% mass change, and 3 m/s wind.</p>
     </td>
   </tr>
 </table>
