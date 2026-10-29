@@ -1,12 +1,35 @@
 <div align='center'>
 <h2 align="center"> SACK: Safe Active Continual Koopman Learning for Uncertain Systems with Contractive Guarantees</h2>
 
+<a href="mailto:chandanks@iisc.ac.in">Chandan Kumar Sah</a>,
+<a href="mailto:rajpalsingh@iisc.ac.in">Rajpal Singh</a>,
+<a href="mailto:kjishnu@iisc.ac.in">Jishnu Keshavan</a>
+
+<h3 align="center"> DACAS Lab, Indian Institute of Science, Bangalore</h3>
+
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv-B31B1B?logo=arxiv)](https://arxiv.org/abs/2605.09659)
 [![Project Page](https://img.shields.io/badge/Project-Website-blue)](/)
 [![Videos](https://img.shields.io/badge/Videos-Demos-red?logo=youtube)](https://www.youtube.com/watch?v=_H0cUv_ueOc&t=13s)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
  
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/3R_3D_track_2d_anim_xy_adobe_constrained_active_lyap.mp4" width="100%" controls loop muted playsinline></video>
+    </td>
+    <td align="center" width="25%">
+      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/3R_3D_track_2d_anim_xy_adobe_constrained_active_lyap%20(1).mp4" width="100%" controls loop muted playsinline></video>
+    </td>
+    <td align="center" width="25%">
+      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/planar_quad_custom_animation_constrained_active_lyap_with_obs_mass_2.6_inertia_1.2_wind_5.0_45deg.mp4" width="100%" controls loop muted playsinline></video>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/two_quad_animation_unc.gif" width="100%" alt="Two-quadrotor animation"/>
+    </td>
+  </tr>
+</table>
 
 
 ## Citation
@@ -109,8 +132,7 @@ safe_active_continual_koopman_learning/
 │   ├── manip_model_gen.ipynb          # Offline Koopman Model Generation
 │   ├── manip_adap_active_edmd.ipynb   # Active Koopman  (AcK - Abraham et al 2019)
 │   ├── manip_nak.ipynb                # Neural Adaptive Koopman (NAK - Singh et al 2025) 
-│   ├── manip_sack.ipynb               # Safe Active Continual Koopman (Proposed)
-│   └── manip_result_comp.ipynb        # Comparison
+│   └──manip_sack.ipynb               # Safe Active Continual Koopman (Proposed)
 │
 ├── planar_quad_*.ipynb                     # Planar quadrotor experiments
 │   ├── planar_quad_base.ipynb              # Base Koopman-MPC with No adaptation
@@ -118,8 +140,7 @@ safe_active_continual_koopman_learning/
 │   ├── planar_quad_adap_active_edmd.ipynb  # Active Koopman  (AcK - Abraham et al 2019)
 │   ├── planar_quad_NAK.ipynb               # Neural Adaptive Koopman (NAK - Singh et al 2025) 
 │   ├── planar_quad_sack.ipynb              # Safe Active Continual Koopman (Proposed) for Single Planar Quad
-│   ├── planar_quad_sack_two_quads.ipynb    # Safe Active Continual Koopman (Proposed) for Two Planar Quads
-│   └── planar_quad_result_comp.ipynb        # Comparison
+│   └── planar_quad_sack_two_quads.ipynb    # Safe Active Continual Koopman (Proposed) for Two Planar Quads
 │
 └── README.md
 ```
