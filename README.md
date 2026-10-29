@@ -17,18 +17,22 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./assets/manip_corridor.gif" width="100%" alt="Manipulator moving through a safe corridor"/>
+      <img src="./assets/manip_corridor.gif" width="100%" alt="Manipulator moving through a safe corridor with 60% change in mass of all links"/>
+      <p><strong>Manipulator with safe corridor:</strong> 60% change in mass of all links.</p>
     </td>
     <td align="center" width="50%">
-      <img src="./assets/manip_no_corridor.gif" width="100%" alt="Manipulator trajectory without a corridor"/>
+      <img src="./assets/manip_no_corridor.gif" width="100%" alt="Manipulator trajectory without a corridor with 60% change in mass of all links"/>
+      <p><strong>Manipulator without corridor:</strong> 60% change in mass of all links.</p>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="./assets/single_quad.gif" width="100%" alt="Single planar quadrotor animation"/>
+      <img src="./assets/single_quad.gif" width="100%" alt="Planar quadrotor moving through an obstacle field with 30% change in mass and 5 m/s of wind"/>
+      <p><strong>Single planar quadrotor:</strong> Obstacle field, 30% mass change, and 5 m/s wind.</p>
     </td>
     <td align="center" width="50%">
-      <img src="./assets/two_quad_animation_unc.gif" width="100%" alt="Two-quadrotor animation"/>
+      <img src="./assets/two_quad_animation_unc.gif" width="100%" alt="Two planar quadrotors moving through an obstacle field with 20% change in mass and 3 m/s of wind"/>
+      <p><strong>Two planar quadrotors:</strong> Obstacle field, 20% mass change, and 3 m/s wind.</p>
     </td>
   </tr>
 </table>
@@ -38,7 +42,7 @@
 Koopman operator theory provides a powerful framework for representing nonlinear dynamics through a linear operator acting on lifted observables, enabling the use of linear control techniques for nonlinear systems. However, Koopman models are typically learned from data and often degrade in performance under model uncertainty and distributional shifts between training and deployment. Although several works have explored online adaptation to address this issue, many rely on neural network-based updates that introduce significant computational overhead and lack formal safety guarantees, limiting their suitability for real-time and safety-critical robotic applications. In this work, we propose SACK, a unified framework for continual adaptive Koopman learning that enables safe and efficient online refinement of learned models during task execution. A Koopman model is first learned offline and subsequently refined online through a contractive adaptation law, which provides theoretical convergence guarantees under distributional shifts and model uncertainty. To improve data efficiency and accelerate model refinement, the adaptation mechanism is integrated with an active learning strategy that drives the system to collect informative data while accomplishing task objectives. The resulting control problem is formulated as a nonconvex optimization problem incorporating both active learning objectives and safety constraints. We further derive theoretical bounds on model approximation error and show how these bounds can be incorporated within a robust Model Predictive Control (MPC) framework to provide formal safety guarantees. To reduce conservatism in practice, we also introduce a conformal prediction-based tightening mechanism that calibrates safety margins online from observed residuals. Extensive simulation and experimental studies demonstrate efficacy of the proposed scheme.
 
 <!-- TABLE OF CONTENTS -->
-<details open="open" style='padding: 10px; border-radius:5px 30px 30px 5px; border-style: solid; border-width: 1px;'>
+<details>
   <summary>Table of Contents</summary>
   <ol>
     <li><a href="#motivation">Motivation</a></li>
@@ -58,15 +62,9 @@ Robots deployed outside their training distribution must continually refine thei
 ## Key contributions
 
 - **Contractive continual Koopman learning:** A closed-form recursive update for the Koopman operator with exponential convergence under persistent excitation and bounded-error guarantees for time-varying dynamics.
-
 - **Information-driven adaptation:** A D-optimal active-learning objective explicitly connected to the regressor Gramian governing adaptation convergence, allowing the controller to seek data that accelerate model refinement.
-
 - **Safety during learning:** Model-error bounds are propagated into tightened CBF-MPC constraints for deterministic safety, with conformal residual calibration providing a less conservative data-driven alternative.
-
 - **Extensive robotic validation:** Evaluation across 3R and 7-DoF manipulators, single and multi-agent quadrotors, and TurtleBot3 hardware under large parametric shifts, external disturbances, sim-to-real mismatch, and unmodeled hardware effects.
-
-
-
 
 ## Repository Structure
 
