@@ -18,7 +18,7 @@
   <tr>
     <td align="center" width="50%">
       <img src="./assets/manip_corridor.gif" width="100%" alt="Manipulator moving through a safe corridor with 60% change in mass of all links"/>
-      <p align="left"><strong>Manipulator with safe corridor:</strong> 60% change in mass of all links.</p>
+      <p align="left"><strong>Manipulator within corridor:</strong> 60% change in mass of all links.</p>
     </td>
     <td align="center" width="50%">
       <img src="./assets/manip_no_corridor.gif" width="100%" alt="Manipulator trajectory without a corridor with 60% change in mass of all links"/>
