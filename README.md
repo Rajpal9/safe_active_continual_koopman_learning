@@ -16,32 +16,23 @@
 
 <table>
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="50%">
       <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/3R_3D_track_2d_anim_xy_adobe_constrained_active_lyap.mp4" width="100%" controls muted loop playsinline></video>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="50%">
       <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/3R_3D_track_2d_anim_xy_adobe_constrained_active_lyap%20(1).mp4" width="100%" controls muted loop playsinline></video>
     </td>
-    <td align="center" width="25%">
+  </tr>
+  <tr>
+    <td align="center" width="50%">
       <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/planar_quad_custom_animation_constrained_active_lyap_with_obs_mass_2.6_inertia_1.2_wind_5.0_45deg.mp4" width="100%" controls muted loop playsinline></video>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="50%">
       <img src="assets/two_quad_animation_unc.gif" width="100%" alt="Two-quadrotor animation"/>
     </td>
   </tr>
 </table>
 
-
-## Citation
-
-```bibtex
-@article{sah2026asack,
-  title={ASACK: Adaptive Safe Active Continual Koopman Learning for Uncertain Systems with Contractive Guarantees},
-  author={Sah, Chandan Kumar and Singh, Rajpal and Keshavan, Jishnu},
-  journal={arXiv preprint arXiv:2605.09659},
-  year={2026}
-}
-```
 
 ## 📃 Abstract
 Koopman operator theory provides a powerful framework for representing nonlinear dynamics through a linear operator acting on lifted observables, enabling the use of linear control techniques for nonlinear systems. However, Koopman models are typically learned from data and often degrade in performance under model uncertainty and distributional shifts between training and deployment. Although several works have explored online adaptation to address this issue, many rely on neural network-based updates that introduce significant computational overhead and lack formal safety guarantees, limiting their suitability for real-time and safety-critical robotic applications. In this work, we propose SACK, a unified framework for continual adaptive Koopman learning that enables safe and efficient online refinement of learned models during task execution. A Koopman model is first learned offline and subsequently refined online through a contractive adaptation law, which provides theoretical convergence guarantees under distributional shifts and model uncertainty. To improve data efficiency and accelerate model refinement, the adaptation mechanism is integrated with an active learning strategy that drives the system to collect informative data while accomplishing task objectives. The resulting control problem is formulated as a nonconvex optimization problem incorporating both active learning objectives and safety constraints. We further derive theoretical bounds on model approximation error and show how these bounds can be incorporated within a robust Model Predictive Control (MPC) framework to provide formal safety guarantees. To reduce conservatism in practice, we also introduce a conformal prediction-based tightening mechanism that calibrates safety margins online from observed residuals. Extensive simulation and experimental studies demonstrate efficacy of the proposed scheme.
@@ -177,3 +168,15 @@ safe_active_continual_koopman_learning/
 ```
 
 The tree lists representative source files and groups similarly named files and directories with brace notation for readability. Generated binaries, notebook checkpoints, and individual experiment artifacts are omitted.
+
+
+
+## Citation
+
+```bibtex
+@article{sah2026asack,
+  title={ASACK: Adaptive Safe Active Continual Koopman Learning for Uncertain Systems with Contractive Guarantees},
+  author={Sah, Chandan Kumar and Singh, Rajpal and Keshavan, Jishnu},
+  journal={arXiv preprint arXiv:2605.09659},
+  year={2026}
+}
