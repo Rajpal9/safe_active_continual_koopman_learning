@@ -6,7 +6,7 @@ import numpy as np
 from active_learn.task import Task, Adjoint
 import matplotlib.pyplot as plt
 import scipy.linalg
-from active_learn.lqr_copy import FiniteHorizonLQR
+from active_learn.lqr import FiniteHorizonLQR
 # from quatmath import euler2mat 
 from models.koop_operator import KoopmanOperator
 

@@ -58,25 +58,28 @@ class FiniteHorizonLQR(object):
         d = [None] * (self.horizon-1)
 
         P[-1] = Qf_x.copy() #N*N
-        s[-1] = np.zeros()
+        s[-1] = np.zeros((self.A.shape[0],1))
          
         # K[-1] = self.Rinv.dot(self.B.T.dot(P[-1])) #m*N
         for i in reversed(range(1, self.horizon)):
             G[i-1] = self.R + self.B.T @ P[i] @ self.B
             K[i-1] = np.linalg.inv(G[i-1]) @ self.B.T @ P[i] @ self.A
+            d[i-1] = self.A @ self.z_des[:,i-1].reshape(-1,1) - self.z_des[:,i].reshape(-1,1)
             q[i-1] = self.B.T @ (P[i] @ d[i-1] + s[i])
-            d[i-1] = self.A @ self.x_des[i-1] - self.x_des[i]
+            
 
-            P[i-1] = self.Q_x + self.A.T @ P[i] @ self.A - self.A.T @ P[i] @ self.B @ np.linalg.inv(G[i-1]) @ self.B.T @ P[i] @ self.A
-            s[i-1] = self.A.T @ (P[i] @ d[i-1] + s[i]) - self.A.T @ P[i] @ self.B @ np.linalg.inv(G[i]) @ q[i]
+            P[i-1] = Q_x + self.A.T @ P[i] @ self.A - self.A.T @ P[i] @ self.B @ np.linalg.inv(G[i-1]) @ self.B.T @ P[i] @ self.A
+            s[i-1] = self.A.T @ (P[i] @ d[i-1] + s[i]) - self.A.T @ P[i] @ self.B @ np.linalg.inv(G[i-1]) @ q[i-1]
             # P[i-1] = self.A.T @ P[i] @ self.A + Q_x - self.A.T @ P[i] @ self.B @ np.linalg.inv(self.R + self.B.T @ P[i] @ self.B) @ self.B.T @ P[i] @ self.A
             # K[i-1] = np.linalg.inv(self.R + self.B.T @ P[i] @ self.B) @ self.B.T @ P[i] @ self.A #m*N
         return K, G, q
 
-    def __call__(self, z,i):
-        K, G, q = self.get_control_gains()
-        u = -K[0].dot(z-self.z_des[:,i]) - np.linalg.inv(G[0]) @ q[0]
-        return u
+    def __call__(self, z, i):
+        K, G, q = self.get_control_gains_dummy()
+        a = z
+        b = self.z_des[:,i]
+        u = -K[0] @ (z-self.z_des[:,i]).reshape(-1,1) - np.linalg.inv(G[0]) @ q[0]
+        return u.reshape(-1)
     
     def get_linearization_from_trajectory(self):
         K = self.get_control_gains()
