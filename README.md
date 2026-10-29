@@ -17,18 +17,18 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/3R_3D_track_2d_anim_xy_adobe_constrained_active_lyap.mp4" width="100%" controls muted loop playsinline></video>
+      <img src="./assets/manip_corridor.gif" width="100%" alt="Manipulator moving through a safe corridor"/>
     </td>
     <td align="center" width="50%">
-      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/3R_3D_track_2d_anim_xy_adobe_constrained_active_lyap%20(1).mp4" width="100%" controls muted loop playsinline></video>
+      <img src="./assets/manip_no_corridor.gif" width="100%" alt="Manipulator trajectory without a corridor"/>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <video src="https://raw.githubusercontent.com/Rajpal9/safe_active_continual_koopman_learning/main/assets/planar_quad_custom_animation_constrained_active_lyap_with_obs_mass_2.6_inertia_1.2_wind_5.0_45deg.mp4" width="100%" controls muted loop playsinline></video>
+      <img src="./assets/single_quad.gif" width="100%" alt="Single planar quadrotor animation"/>
     </td>
     <td align="center" width="50%">
-      <img src="assets/two_quad_animation_unc.gif" width="100%" alt="Two-quadrotor animation"/>
+      <img src="./assets/two_quad_animation_unc.gif" width="100%" alt="Two-quadrotor animation"/>
     </td>
   </tr>
 </table>
