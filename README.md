@@ -9,7 +9,7 @@
 
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv-B31B1B?logo=arxiv)](https://arxiv.org/abs/2605.09659)
-[![Project Page](https://img.shields.io/badge/Project-Website-blue)](/)
+[![Project Page](https://img.shields.io/badge/Project-Website-blue)](https://cks0314.github.io/ASACK_project_page/)
 [![Videos](https://img.shields.io/badge/Videos-Demos-red?logo=youtube)](https://www.youtube.com/watch?v=_H0cUv_ueOc&t=13s)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
  
